@@ -1,0 +1,179 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087443">
+<title>M-PESA — Your money, moving</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#087443;--deep:#064f32;--lime:#d8f49b;--ink:#172b23;--muted:#78867e;--bg:#f5f7f2;--line:#e5eae3;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif}button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #8bbd36;outline-offset:4px}button{transition:background .2s,transform .2s}button:active{transform:scale(.96)}a{color:inherit;text-decoration:none}svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}h1,h2,h3,.amount{font-family:Manrope,sans-serif}button{border:0}.sidebar{width:240px;position:fixed;inset:0 auto 0 0;background:white;border-right:1px solid var(--line);padding:38px 26px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:9px;font-family:Manrope,sans-serif;font-size:26px;font-weight:800;letter-spacing:-1.5px;color:var(--green)}.brand-mark{width:30px;height:34px;background:var(--green);clip-path:polygon(0 0,100% 0,100% 73%,50% 100%,0 73%);display:grid;place-items:center;color:white;font-size:21px;letter-spacing:0}.nav-label{font-size:10px;letter-spacing:2px;color:var(--muted);margin:57px 15px 16px}.nav-item{display:flex;align-items:center;gap:14px;padding:15px;border-radius:10px;font-size:14px;color:#78847d;margin-bottom:7px;width:100%;background:none;text-align:left}.nav-item.active{background:#edf5eb;color:var(--green);font-weight:700}.nav-item:hover{background:#f0f5ef}.sidebar-bottom{margin-top:auto}.help{border-top:1px solid var(--line);padding-top:23px;font-size:12px;line-height:1.8;color:var(--muted)}.help strong{color:var(--ink);display:block}.prototype{font-size:9px;letter-spacing:1.6px;margin-top:23px;color:var(--muted)}
+main{max-width:1450px;margin-left:240px;padding:0 48px 45px}.topbar{height:105px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.eyebrow{font-size:11px;letter-spacing:1.8px;color:var(--muted);text-transform:uppercase}.topbar h1{font-size:24px;letter-spacing:-.8px;margin:6px 0}.profile-area{display:flex;align-items:center;gap:23px}.icon-button{background:transparent;display:grid;place-items:center;position:relative;padding:8px}.notification-dot{width:6px;height:6px;border:2px solid var(--bg);box-sizing:content-box;border-radius:50%;background:var(--green);position:absolute;top:7px;right:10px}.avatar{background:#e3eacb;border-radius:50%;width:43px;height:43px;display:grid;place-items:center;font-size:13px;font-weight:700}.greeting{margin:34px 0 25px;display:flex;align-items:center;justify-content:space-between}.greeting h2{font-size:29px;letter-spacing:-1px;margin:0 0 7px}.greeting p{font-size:13px;margin:0;color:var(--muted)}.secure{display:flex;align-items:center;gap:7px;color:var(--green);font-size:11px}.secure svg{width:15px;height:15px}.dashboard{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:26px}.wallet{background:var(--green);color:white;border-radius:20px;padding:29px 32px;position:relative;overflow:hidden;min-height:248px}.wallet:before,.wallet:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff19;transform:rotate(35deg);border-radius:80px;right:-215px;top:-135px}.wallet:after{right:-175px;top:-100px}.wallet-content{position:relative;z-index:1}.wallet-top{display:flex;align-items:center;justify-content:space-between}.balance-label{font-size:12px;color:#d0e7d9}.wallet .icon-button{color:#d0e7d9;padding:0}.amount{font-size:43px;font-weight:700;letter-spacing:-1.8px;margin:15px 0 6px}.amount span{font-size:17px;font-weight:500;letter-spacing:0;margin-right:7px}.wallet-number{font-size:11px;color:#bddeca;letter-spacing:1px}.wallet-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:30px}.wallet-bottom small{display:flex;align-items:center;gap:5px;color:#d5eadf;font-size:10px}.wallet-bottom svg{width:13px;height:13px}.add-money{background:var(--lime);color:var(--deep);padding:10px 17px;border-radius:8px;font-weight:700;font-size:12px;display:flex;align-items:center;gap:7px}.add-money:hover{background:white}.add-money svg{width:16px;height:16px}
+.quick{padding:7px 0}.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.section-title h3{font-size:16px;letter-spacing:-.4px;margin:0}.text-button{font-size:11px;color:var(--green);font-weight:700;background:transparent;padding:4px}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:23px 8px}.action{background:none;display:flex;flex-direction:column;align-items:center;gap:9px;font-size:11px;color:var(--ink)}.action-icon{width:49px;height:49px;border-radius:15px;display:grid;place-items:center;background:#e8efe4;color:var(--green);transition:.2s}.action:hover .action-icon{background:var(--green);color:white;transform:translateY(-3px)}.action:first-child .action-icon{background:var(--lime)}.action:first-child:hover .action-icon{background:var(--green)}
+.transactions{margin-top:34px}.transaction-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.transaction-header h3{font-size:17px;margin:0;letter-spacing:-.4px}.filters{display:flex;gap:5px}.filter{background:transparent;font-size:11px;padding:7px 12px;border-radius:6px;color:var(--muted)}.filter.active{background:white;color:var(--green);box-shadow:0 1px 4px #102e0910;font-weight:700}.date-label{font-size:10px;color:var(--muted);letter-spacing:1px;margin:21px 0 4px}.transaction{display:flex;align-items:center;gap:13px;padding:17px 0;border-bottom:1px solid var(--line)}.transaction-icon{height:41px;width:41px;flex-shrink:0;border-radius:13px;background:#e6eee2;display:grid;place-items:center;color:var(--green)}.transaction-icon.outgoing{background:#efede4;color:#8c7f56}.transaction-icon svg{width:19px;height:19px}.transaction-info{flex:1}.transaction-name{font-size:12px;font-weight:600;margin:0 0 5px}.transaction-detail{font-size:10px;color:var(--muted)}.transaction-total{text-align:right;font-size:12px;font-weight:700}.transaction-total.incoming{color:var(--green)}.transaction-total small{font-weight:400;font-size:10px;color:var(--muted);display:block;margin-top:5px}.view-all{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:transparent;color:var(--green);font-size:11px;font-weight:700;padding:20px}.view-all svg{width:15px;height:15px}.aside-section{margin-top:34px}.fuliza{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 0}.fuliza-top{display:flex;justify-content:space-between;align-items:center}.fuliza h3{font-size:17px;letter-spacing:-.5px;margin:0}.pill{font-size:9px;color:var(--green);background:#e7efdf;padding:5px 9px;border-radius:20px}.fuliza p{font-size:11px;line-height:1.8;color:var(--muted);margin:13px 0 20px}.limit-label{font-size:10px;color:var(--muted)}.limit{font-family:Manrope,sans-serif;font-size:24px;font-weight:700;margin-top:5px}.limit span{font-size:12px;color:var(--muted);font-weight:500}.progress{height:4px;background:#e4e9df;border-radius:4px;margin:16px 0 8px}.progress span{display:block;height:100%;width:72%;background:var(--green);border-radius:4px}.progress-note{display:flex;justify-content:space-between;font-size:9px;color:var(--muted)}.discover{margin-top:25px;background:#e9edda;border-radius:16px;padding:23px;position:relative;overflow:hidden}.discover .eyebrow{font-size:9px;color:#63764d}.discover h3{font-size:21px;letter-spacing:-.8px;line-height:1.3;margin:12px 0 9px;max-width:180px}.discover p{font-size:11px;color:#6c795f;line-height:1.7;max-width:175px}.discover button{background:transparent;color:var(--green);font-weight:700;font-size:11px;display:flex;align-items:center;gap:10px;padding:10px 0 0}.discover svg{width:16px;height:16px}.sprout{position:absolute;right:-14px;bottom:15px;width:95px;height:110px;transform:rotate(-15deg)}.sprout:before,.sprout:after{content:"";position:absolute;width:50px;height:80px;border-radius:0 80px 0 80px;background:#b9cc92;transform:rotate(-20deg);left:0;top:5px}.sprout:after{transform:rotate(80deg);left:40px;top:25px;background:#92b278}.footer{margin-top:29px;display:flex;justify-content:space-between;font-size:9px;color:var(--muted)}.mobile-nav{display:none}.reveal{animation:rise .6s both}.delay-1{animation-delay:.08s}.delay-2{animation-delay:.16s}.delay-3{animation-delay:.24s}@keyframes rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+dialog{border:0;border-radius:22px;padding:30px;max-width:420px;width:calc(100% - 36px);color:var(--ink);box-shadow:0 25px 100px #05241830}dialog::backdrop{background:#0b271b70;backdrop-filter:blur(5px)}.modal-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.modal-heading h2{font-size:23px;margin:0;letter-spacing:-.7px}.modal-close{background:#f1f4ee;border-radius:50%;width:30px;height:30px;font-size:20px;color:var(--muted)}.modal-description{color:var(--muted);font-size:12px;line-height:1.7}.field{display:block;font-size:12px;font-weight:600;margin:20px 0 7px}input{width:100%;border:1px solid #dce4d8;border-radius:9px;padding:13px;color:var(--ink);background:#fafcf8}.primary{width:100%;padding:14px;border-radius:9px;background:var(--green);color:white;font-weight:700;margin-top:24px}.primary:hover{background:var(--deep)}.demo-note{font-size:10px;color:var(--muted);text-align:center;margin-top:15px}.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);background:var(--deep);color:white;padding:14px 23px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:.3s;z-index:10;box-shadow:0 8px 30px #064f3220}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:1450px){main{padding-left:65px;padding-right:65px}}
+@media(max-width:1100px){.sidebar{width:195px;padding:32px 17px}main{margin-left:195px;padding:0 28px 30px}.dashboard{gap:22px;grid-template-columns:minmax(0,1.3fr) minmax(250px,1fr)}.wallet{padding:26px}.amount{font-size:36px}.secure{display:none}}
+@media(max-width:800px){.sidebar{display:none}main{margin:0 auto;padding:0 22px 105px;max-width:600px}.topbar{height:83px}.topbar h1{font-size:20px}.eyebrow{font-size:9px}.profile-area{gap:12px}.greeting{margin-top:25px}.greeting h2{font-size:26px}.dashboard{display:flex;flex-direction:column;gap:23px}.wallet{min-height:235px;padding:25px}.amount{font-size:42px}.quick{padding-top:0}.actions{grid-template-columns:repeat(6,1fr);gap:4px}.action{font-size:9px}.action-icon{width:44px;height:44px;border-radius:13px}.quick .section-title{margin-bottom:17px}.transactions{margin-top:8px}.aside-section{margin-top:0}.fuliza{padding-top:20px}.discover{min-height:195px}.discover h3{max-width:230px}.discover p{max-width:220px}.sprout{right:15px;bottom:20px;transform:scale(1.3) rotate(-15deg)}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(15px);border-top:1px solid var(--line);padding:12px 15px max(12px,env(safe-area-inset-bottom));justify-content:space-around;z-index:5}.mobile-nav button{display:flex;flex-direction:column;gap:5px;align-items:center;background:none;font-size:9px;color:var(--muted);min-width:55px}.mobile-nav button.active{color:var(--green);font-weight:700}.mobile-nav svg{width:21px;height:21px}.toast{bottom:85px;width:max-content;max-width:90%}.footer{gap:10px}}
+@media(max-width:360px){main{padding-left:16px;padding-right:16px}.actions{grid-template-columns:repeat(3,1fr);gap:17px}.amount{font-size:35px}.filter{padding:7px 8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+<defs>
+<symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path d="m21 3-7 18-4-7-7-4zM10 14 21 3"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="wallet" viewBox="0 0 24 24"><path d="M20 8V5H4a2 2 0 0 0-2 2v12h18V8H4a2 2 0 0 1 0-4"/><path d="M20 11h-6v5h6M16 13.5h.1"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6zM8 12l3 3 5-6"/></symbol>
+<symbol id="shop" viewBox="0 0 24 24"><path d="M4 10v11h16V10M2 10l3-7h14l3 7M2 10c0 4 5 4 5 0 0 4 5 4 5 0 0 4 5 4 5 0 0 4 5 4 5 0M9 21v-7h6v7"/></symbol>
+<symbol id="bill" viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2zM8 7h8M8 11h8M8 15h4"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4M11 18h2"/></symbol>
+<symbol id="withdraw" viewBox="0 0 24 24"><path d="M4 13V4h16v9M8 8h8M12 11v10m-4-4 4 4 4-4"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="incoming" viewBox="0 0 24 24"><path d="M18 6 6 18M6 7v11h11"/></symbol>
+<symbol id="outgoing" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 5M12 17h.01"/></symbol>
+</defs>
+</svg>
+<aside class="sidebar">
+<a href="#" class="brand" aria-label="M-PESA home"><span class="brand-mark">M</span>M-PESA<span style="font-size:8px;align-self:flex-start;letter-spacing:0">®</span></a>
+<div class="nav-label">YOUR EVERYDAY MONEY</div>
+<nav aria-label="Main navigation">
+<button class="nav-item active" data-nav="home"><svg><use href="#home"/></svg>Overview</button>
+<button class="nav-item" data-nav="send"><svg><use href="#send"/></svg>Send money</button>
+<button class="nav-item" data-nav="transactions"><svg><use href="#clock"/></svg>Transactions</button>
+<button class="nav-item" data-nav="services"><svg><use href="#wallet"/></svg>My services</button>
+<button class="nav-item" data-nav="account"><svg><use href="#user"/></svg>My account</button>
+</nav>
+<div class="sidebar-bottom"><button class="nav-item" data-nav="help"><svg><use href="#help"/></svg>Help & support</button><div class="help"><strong>A little help goes a long way.</strong>We're here for you, every day.</div><div class="prototype">INTERACTIVE DEMO · NOT A LIVE SERVICE</div></div>
+</aside>
+<main>
+<header class="topbar">
+<div><div class="eyebrow">YOUR MONEY, MOVING</div><h1>My M-PESA</h1></div>
+<div class="profile-area"><button class="icon-button" aria-label="Notifications" id="notifications"><svg><use href="#bell"/></svg><span class="notification-dot"></span></button><button class="avatar" aria-label="View Alex's account" data-nav="account">AK</button></div>
+</header>
+<section class="greeting reveal"><div><h2>Hey, Alex <span style="font-size:24px">✳</span></h2><p>A good day to make things happen.</p></div><span class="secure"><svg><use href="#shield"/></svg>Safe. Simple. Secure.</span></section>
+<div class="dashboard">
+<section class="wallet reveal delay-1" aria-label="M-PESA balance">
+<div class="wallet-content"><div class="wallet-top"><span class="balance-label">Available balance</span><button class="icon-button" id="toggle-balance" aria-label="Hide balance" aria-pressed="false"><svg><use href="#eye"/></svg></button></div>
+<div class="amount"><span>KES</span><b id="balance">24,850.00</b></div><div class="wallet-number">M-PESA · 0712 ••• 678</div>
+<div class="wallet-bottom"><small><svg><use href="#shield"/></svg>Your money is in safe hands</small><button class="add-money" data-action="Add money"><svg><use href="#plus"/></svg>Add money</button></div></div>
+</section>
+<section class="quick reveal delay-2" id="services"><div class="section-title"><h3>Make your next move</h3></div><div class="actions">
+<button class="action" data-action="Send money"><span class="action-icon"><svg><use href="#send"/></svg></span>Send money</button>
+<button class="action" data-action="Buy goods"><span class="action-icon"><svg><use href="#shop"/></svg></span>Buy goods</button>
+<button class="action" data-action="Pay bill"><span class="action-icon"><svg><use href="#bill"/></svg></span>Pay bill</button>
+<button class="action" data-action="Buy airtime"><span class="action-icon"><svg><use href="#phone"/></svg></span>Buy airtime</button>
+<button class="action" data-action="Withdraw"><span class="action-icon"><svg><use href="#withdraw"/></svg></span>Withdraw</button>
+<button class="action" data-action="Bank transfer"><span class="action-icon"><svg><use href="#wallet"/></svg></span>To bank</button>
+</div></section>
+<section class="transactions reveal delay-2" id="transactions">
+<div class="transaction-header"><h3>Recent activity</h3><div class="filters" aria-label="Filter transactions"><button class="filter active" data-filter="all" aria-pressed="true">All</button><button class="filter" data-filter="in" aria-pressed="false">Money in</button><button class="filter" data-filter="out" aria-pressed="false">Money out</button></div></div>
+<div class="date-label">LATEST TRANSACTIONS</div><div id="transaction-list"></div><button class="view-all" id="view-all">View all transactions <svg><use href="#arrow"/></svg></button>
+</section>
+<aside class="aside-section reveal delay-3">
+<section class="fuliza"><div class="fuliza-top"><h3>A little extra, when you need it.</h3><span class="pill">Fuliza</span></div><p>Keep life moving. Complete your transactions even when your balance runs low.</p><div class="limit-label">Available Fuliza limit</div><div class="limit"><span>KES</span> 7,200.00</div><div class="progress"><span></span></div><div class="progress-note"><span>Available to you</span><span>KES 10,000 total limit</span></div></section>
+<section class="discover"><div class="eyebrow">SMALL STEPS. BIG FUTURES.</div><h3>Your goals deserve<br>a little momentum.</h3><p>Save a little today. Get closer to what matters with M-Shwari.</p><button id="savings">Explore savings <svg><use href="#arrow"/></svg></button><div class="sprout" aria-hidden="true"></div></section>
+</aside>
+</div>
+<footer class="footer"><span>Made for the way you live.</span><span>M-PESA prototype · All balances are simulated</span></footer>
+</main>
+<nav class="mobile-nav" aria-label="Mobile navigation">
+<button class="active" data-nav="home"><svg><use href="#home"/></svg>Home</button><button data-nav="send"><svg><use href="#send"/></svg>Send</button><button data-nav="transactions"><svg><use href="#clock"/></svg>Activity</button><button data-nav="account"><svg><use href="#user"/></svg>Account</button>
+</nav>
+<dialog id="payment-dialog">
+<form id="payment-form">
+<div class="modal-heading"><h2 id="modal-title">Send money</h2><button class="modal-close" type="button" aria-label="Close dialog">×</button></div>
+<p class="modal-description" id="modal-description">Move money in a few simple steps.</p>
+<div id="recipient-field"><label class="field" for="recipient" id="recipient-label">Phone number or recipient name</label><input id="recipient" required placeholder="e.g. 0712 345 678" maxlength="60"></div>
+<label class="field" for="payment-amount">Amount (KES)</label><input id="payment-amount" type="number" min="1" max="250000" step=".01" placeholder="0.00" required>
+<button class="primary" type="submit" id="confirm-button">Continue</button><p class="demo-note">Demo only. No real money will be moved.</p>
+</form>
+</dialog>
+<dialog id="info-dialog"><div class="modal-heading"><h2 id="info-title"></h2><button class="modal-close" aria-label="Close dialog">×</button></div><div id="info-content" class="modal-description"></div><button class="primary" id="info-done">Got it</button></dialog>
+<div class="toast" role="status" aria-live="polite"></div>
+<script>
+let balance=24850,hidden=false,filter='all',expanded=false,action='';
+const transactions=[
+{name:'Sarah Wanjiku',detail:'Money received · 10:42 AM',amount:5000,type:'in',icon:'incoming'},
+{name:'Java House',detail:'Buy goods · 9:15 AM',amount:850,type:'out',icon:'shop'},
+{name:'Kenya Power',detail:'Pay bill · Yesterday',amount:2500,type:'out',icon:'bill'},
+{name:'David Ochieng',detail:'Send money · Yesterday',amount:1200,type:'out',icon:'outgoing'},
+{name:'Safaricom airtime',detail:'Airtime · Yesterday',amount:100,type:'out',icon:'phone'},
+{name:'Salary payment',detail:'Money received · 2 days ago',amount:35000,type:'in',icon:'incoming'},
+{name:'Naivas supermarket',detail:'Buy goods · 3 days ago',amount:3200,type:'out',icon:'shop'}
+];
+const fmt=n=>n.toLocaleString('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2});
+function updateBalance(){document.getElementById('balance').textContent=hidden?'••••••':fmt(balance)}
+function render(){const list=document.getElementById('transaction-list');list.replaceChildren();transactions.filter(t=>filter==='all'||t.type===filter).slice(0,expanded?99:5).forEach(t=>{const row=document.createElement('div');row.className='transaction';row.innerHTML=`<span class="transaction-icon ${t.type==='out'?'outgoing':''}"><svg><use href="#${t.icon}"/></svg></span><div class="transaction-info"><p class="transaction-name"></p><div class="transaction-detail"></div></div><div class="transaction-total ${t.type==='in'?'incoming':''}">${t.type==='in'?'+':'−'} ${fmt(t.amount)}<small>KES</small></div>`;row.querySelector('.transaction-name').textContent=t.name;row.querySelector('.transaction-detail').textContent=t.detail;list.append(row)});document.getElementById('view-all').textContent=expanded?'Show less':'View all transactions →'}
+render();
+document.getElementById('toggle-balance').onclick=function(){hidden=!hidden;this.setAttribute('aria-pressed',hidden);this.setAttribute('aria-label',hidden?'Show balance':'Hide balance');updateBalance()};
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b)});render()});
+document.getElementById('view-all').onclick=()=>{expanded=!expanded;render()};
+const payment=document.getElementById('payment-dialog');
+function openPayment(type){action=type;document.getElementById('payment-form').reset();document.getElementById('modal-title').textContent=type;const add=type==='Add money';document.getElementById('recipient-field').hidden=add;document.getElementById('recipient').required=!add;const labels={'Buy goods':'Till number','Pay bill':'Business / account number','Withdraw':'Agent number','Bank transfer':'Bank account number','Buy airtime':'Phone number'};document.getElementById('recipient-label').textContent=labels[type]||'Phone number or recipient name';document.getElementById('recipient').placeholder=labels[type]?'Enter '+labels[type].toLowerCase():'e.g. Sarah or 0712 345 678';document.getElementById('modal-description').textContent=add?'Add simulated funds to your demo wallet.':'Enter the details below to make a simulated transaction.';document.getElementById('confirm-button').textContent=add?'Add demo funds':'Confirm '+type.toLowerCase();payment.showModal()}
+document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>openPayment(b.dataset.action));
+let toastTimer;function toast(text){const el=document.querySelector('.toast');el.textContent=text;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),4000)}
+document.getElementById('payment-form').onsubmit=e=>{e.preventDefault();const amount=Number(document.getElementById('payment-amount').value),add=action==='Add money';if(!add&&amount>balance){toast('Insufficient demo balance. Add money to continue.');return}balance+=add?amount:-amount;transactions.unshift({name:add?'Demo wallet top-up':document.getElementById('recipient').value,detail:action+' · Just now',amount,type:add?'in':'out',icon:add?'incoming':'outgoing'});updateBalance();render();payment.close();toast(add?'Demo funds added successfully.':'Demo transaction completed successfully.')};
+function info(title,content){document.getElementById('info-title').textContent=title;document.getElementById('info-content').textContent=content;document.getElementById('info-dialog').showModal()}
+document.querySelectorAll('.modal-close').forEach(b=>b.onclick=()=>b.closest('dialog').close());document.getElementById('info-done').onclick=()=>document.getElementById('info-dialog').close();
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}));
+document.getElementById('notifications').onclick=()=>{info('You’re all caught up','Your demo wallet is ready. You can send money, pay bills, and explore your activity. No new notifications.');document.querySelector('.notification-dot').hidden=true};
+document.getElementById('savings').onclick=()=>info('Make room for your goals','M-Shwari helps you save and access credit through M-PESA. This prototype does not open savings accounts or provide credit. Explore the payment actions to try the demo.');
+document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{const n=b.dataset.nav;if(n==='send')return openPayment('Send money');if(n==='account')return info('Your account','Alex Kimani · 0712 345 678. This is a sample account. All names, balances, and transactions in this prototype are demonstration data.');if(n==='help')return info('Help & support','This is an interactive M-PESA concept, not an official service. Use the quick actions to simulate payments or add funds. Never enter your real PIN or private banking details.');document.querySelectorAll('[data-nav]').forEach(x=>x.classList.toggle('active',x.dataset.nav===n));if(n==='home')window.scrollTo({top:0,behavior:'smooth'});else document.getElementById(n).scrollIntoView({behavior:'smooth',block:'start'})});
+</script>
+</body>
+</html>
+```name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync Capacitor
+        run: npx cap sync android
+
+      - name: Build debug APK
+        working-directory: android
+        run: ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: mpesa-demo-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
